@@ -1,123 +1,86 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Durango 2030 tokens
+  ink     San Juan night — text, dark sections
+  snow    page background
+  granite secondary text
+  mist    alternate section background
+  race    action red (buttons and links only)
+  stripe-* the UCI rainbow, sampled from the Worlds logo
+*/
+@theme {
+  --color-ink: #0f1e2e;
+  --color-ink-soft: #1c2f42;
+  --color-snow: #f5f7f6;
+  --color-mist: #e6ece9;
+  --color-granite: #56626b;
+  --color-race: #d92d20;
+  --color-race-dark: #b42318;
+
+  --color-stripe-blue: #3d8fdc;
+  --color-stripe-red: #e8361f;
+  --color-stripe-black: #000000;
+  --color-stripe-yellow: #f6e313;
+  --color-stripe-green: #36a33a;
+
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-snow);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
-/* --- MailerLite: make it match your dark / frosted style --- */
-#mlb2-35557292,
-#mlb2-35557292 * {
-  font-family: var(--font-grotesk), system-ui, -apple-system, BlinkMacSystemFont, sans-serif !important;
+/* Display type: Archivo pushed fully wide and black */
+.display {
+  font-variation-settings: "wdth" 125;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  line-height: 0.92;
+  text-transform: uppercase;
 }
 
-#mlb2-35557292.ml-form-embedContainer .ml-form-embedWrapper {
-  background: transparent !important;
-  border: 0 !important;
+.display-sub {
+  font-variation-settings: "wdth" 112;
+  font-weight: 800;
+  letter-spacing: -0.005em;
+  line-height: 1.05;
 }
 
-#mlb2-35557292 .ml-form-embedBody,
-#mlb2-35557292 .ml-form-successBody {
-  padding: 0 !important;
+/* The rainbow band — the site's one signature element */
+.rainbow {
+  height: 15px;
+  background: linear-gradient(
+    to bottom,
+    var(--color-stripe-blue) 0 20%,
+    var(--color-stripe-red) 20% 40%,
+    var(--color-stripe-black) 40% 60%,
+    var(--color-stripe-yellow) 60% 80%,
+    var(--color-stripe-green) 80% 100%
+  );
 }
 
-#mlb2-35557292 .ml-form-embedContent {
-  text-align: center !important;
-  margin: 0 0 16px 0 !important;
+:focus-visible {
+  outline: 3px solid var(--color-stripe-blue);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
-#mlb2-35557292 .ml-title {
-  font-family: var(--font-grotesk) !important;
-  color: rgba(97, 97, 97, 1) !important;
-  font-size: 28px !important;
-  font-weight: 700 !important;
-  margin: 0 0 6px 0 !important;
-}
-
-#mlb2-35557292 .ml-subtitle {
-  color: rgba(97, 97, 97, 1) !important;
-  margin: 0 !important;
-  font-size: 16px !important;
-}
-
-/* Layout: input + button in one row on desktop */
-#mlb2-35557292 .ml-form-horizontalRow {
-  display: flex !important;
-  gap: 12px !important;
-  align-items: stretch !important;
-}
-
-#mlb2-35557292 .ml-input-horizontal {
-  width: 100% !important;
-  float: none !important;
-}
-
-#mlb2-35557292 .ml-button-horizontal {
-  width: auto !important;
-  float: none !important;
-  display: flex !important;
-}
-
-/* Input styling */
-#mlb2-35557292 input.form-control {
-  background: rgba(255, 255, 255, 0.10) !important;
-  color: rgba(97, 97, 97, 1) !important;
-  border: 1px solid rgba(255, 255, 255, 0.20) !important;
-  border-radius: 12px !important;
-  padding: 14px 14px !important;
-  outline: none !important;
-}
-
-#mlb2-35557292 input.form-control::placeholder {
-  color: rgba(255, 255, 255, 0.55) !important;
-}
-
-/* Button styling (Durango red accent) */
-#mlb2-35557292 button.primary {
-  background: rgb(220 38 38) !important; /* tailwind red-600 */
-  color: white !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
-  border-radius: 12px !important;
-  padding: 14px 18px !important;
-  font-weight: 700 !important;
-  white-space: nowrap !important;
-  cursor: pointer !important;
-}
-
-#mlb2-35557292 button.primary:hover {
-  background: rgb(185 28 28) !important; /* red-700 */
-}
-
-/* Mobile: stack nicely */
-@media (max-width: 640px) {
-  #mlb2-35557292 .ml-form-horizontalRow {
-    flex-direction: column !important;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  #mlb2-35557292 .ml-button-horizontal {
-    width: 100% !important;
-  }
-  #mlb2-35557292 button.primary {
-    width: 100% !important;
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
-/* --- End MailerLite styles --- */

@@ -1,82 +1,70 @@
 "use client";
 
 import { useRef } from "react";
-import { grotesk } from "../fonts";
 import type { NewsArticle } from "../lib/news";
 
-export default function NewsCarousel({ articles }: { articles: NewsArticle[] }) {
-  const scrollRef = useRef<HTMLDivElement>(null);
+type Article = NewsArticle & { displayDate: string };
+
+export default function NewsCarousel({ articles }: { articles: Article[] }) {
+  const scrollRef = useRef<HTMLUListElement>(null);
 
   const scroll = (direction: "left" | "right") => {
     const el = scrollRef.current;
     if (!el) return;
     const amount = el.clientWidth * 0.8;
-    el.scrollBy({
-      left: direction === "left" ? -amount : amount,
-      behavior: "smooth",
-    });
+    el.scrollBy({ left: direction === "left" ? -amount : amount, behavior: "smooth" });
   };
 
   if (articles.length === 0) return null;
 
   return (
-    <div className="relative">
-      <div
+    <div className="mt-8">
+      <ul
         ref={scrollRef}
-        className="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="-mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
       >
         {articles.map((article) => (
-          <a
-            key={article.link}
-            href={article.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="snap-start shrink-0 w-72 sm:w-80 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 hover:bg-white/20 transition-colors flex flex-col"
-          >
-            <p
-              className={`${grotesk.className} text-white/60 text-xs uppercase tracking-widest mb-3`}
+          <li key={article.link} className="w-72 shrink-0 snap-start sm:w-80">
+            <a
+              href={article.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex h-full flex-col rounded-xl border border-ink/10 bg-white p-6 transition-colors hover:border-ink/30"
             >
-              {[
-                article.source,
-                new Date(article.pubDate).toLocaleDateString("en-US", {
-                  month: "short",
-                  day: "numeric",
-                  year: "numeric",
-                }),
-              ]
-                .filter(Boolean)
-                .join(" · ")}
-            </p>
-            <h3
-              className={`${grotesk.className} text-white font-semibold text-lg leading-snug`}
-            >
-              {article.title}
-            </h3>
-            <span
-              className={`${grotesk.className} mt-auto pt-4 text-red-500 text-sm font-medium`}
-            >
-              Read article &rarr;
-            </span>
-          </a>
+              {article.source && (
+                <span className="text-sm font-semibold text-ink">{article.source}</span>
+              )}
+              <time dateTime={article.pubDate} className="text-sm text-granite">
+                {article.displayDate}
+              </time>
+              <h3 className="mt-4 text-lg font-semibold leading-snug text-ink group-hover:underline">
+                {article.title}
+              </h3>
+              <span className="mt-auto pt-5 text-sm font-semibold text-race">
+                Read on {article.source || "source site"}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </span>
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
 
-      <div className="flex justify-center gap-4 mt-4">
+      <div className="mt-6 flex gap-3">
         <button
           type="button"
           onClick={() => scroll("left")}
           aria-label="Previous articles"
-          className="bg-white/10 border border-white/15 rounded-full w-10 h-10 flex items-center justify-center text-white text-xl hover:bg-white/20 transition-colors"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/20 text-xl text-ink transition-colors hover:bg-ink hover:text-white"
         >
-          &lsaquo;
+          ‹
         </button>
         <button
           type="button"
           onClick={() => scroll("right")}
           aria-label="Next articles"
-          className="bg-white/10 border border-white/15 rounded-full w-10 h-10 flex items-center justify-center text-white text-xl hover:bg-white/20 transition-colors"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/20 text-xl text-ink transition-colors hover:bg-ink hover:text-white"
         >
-          &rsaquo;
+          ›
         </button>
       </div>
     </div>

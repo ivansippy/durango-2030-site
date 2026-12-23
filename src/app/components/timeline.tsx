@@ -1,7 +1,6 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { grotesk } from "../fonts";
 
 const TARGET_DATE = new Date("2030-09-01T00:00:00Z").getTime();
 
@@ -10,109 +9,115 @@ interface YearMilestone {
   bullets: string[];
 }
 
-// Placeholder bullets — swap in the real milestones per year when available.
 const MILESTONES: YearMilestone[] = [
   {
     year: 2026,
     bullets: [
-      "UCI Site Visit",
-      "Downhill/XCO/XCC course review with Durango World Cup Racers",
-      "Durango 2030 “Riding into our Future” workshop",
-      "Nonprofit and Enterprise Zone Designation",
-      "Airport Wall display",
+      "UCI site visit",
+      "Downhill, XCO and XCC course review with Durango World Cup racers",
+      "“Riding into our Future” community workshop",
+      "Nonprofit and Enterprise Zone designation",
+      "Airport wall display",
     ],
   },
-  { year: 2027, bullets: [
-      "2028/2029 International Event announcement",
-      "Course build round one (XCO/XCC)  Downhill course updates",
+  {
+    year: 2027,
+    bullets: [
+      "2028/2029 international event announcement",
+      "Course build round one (XCO/XCC) and downhill course updates",
       "Branding and merchandise development",
       "Test races on all courses",
-      "Local Organizing Committee buildout.",
-  ] },
-  { year: 2028, bullets: [
+      "Local Organizing Committee buildout",
+    ],
+  },
+  {
+    year: 2028,
+    bullets: [
       "Final trail and venue infrastructure construction",
-      "Final site visits from support organizations related to International events",
-      "Community Services in place to serve spectators, teams, and riders",
-      "September - Green flag drops on 2028 event",
-  ] },
-  { year: 2029, bullets: [
-      "Course and venue refinements from 2028 event",
-      "Ancillary event planning for 2030 World Championships ( Dual Slalom/Adaptive MTB, 40th Anniversary…)",
-      "UCI Site visit for 2030 World Championships",
-      "September - International race #2",
-  ] },
-  { year: 2030, bullets: [
-      "Final course/venue refinements and changes",
+      "Final site visits from international event partners",
+      "Community services in place for spectators, teams and riders",
+      "September: the green flag drops on the 2028 event",
+    ],
+  },
+  {
+    year: 2029,
+    bullets: [
+      "Course and venue refinements from the 2028 event",
+      "Planning for ancillary events: dual slalom, adaptive MTB, 40th anniversary",
+      "UCI site visit for the 2030 World Championships",
+      "September: international race #2",
+    ],
+  },
+  {
+    year: 2030,
+    bullets: [
+      "Final course and venue refinements",
       "Community planning in final stages",
-      "Event menu complete including ancillary events",
-      "August - The World Comes to Durango ~ 40th Anniversary.",
-  ] },
+      "Full event schedule, including ancillary events",
+      "The world comes to Durango for the 40th anniversary",
+    ],
+  },
 ];
 
-function subscribe() {
-  return () => {};
-}
-
-function getClientSnapshot() {
-  return Date.now();
-}
-
-function getServerSnapshot() {
-  return null;
-}
+const subscribe = () => () => {};
+const getClientSnapshot = () => Date.now();
+const getServerSnapshot = () => null;
 
 export default function TimelineBar() {
   const now = useSyncExternalStore(subscribe, getClientSnapshot, getServerSnapshot);
 
-  const startYear = MILESTONES[0].year;
-  const startOfRange = new Date(startYear, 0, 1).getTime();
-  const span = TARGET_DATE - startOfRange;
+  const startOfRange = new Date(MILESTONES[0].year, 0, 1).getTime();
   const progress =
-    now === null ? 0 : Math.min(100, Math.max(0, ((now - startOfRange) / span) * 100));
+    now === null
+      ? 0
+      : Math.min(100, Math.max(0, ((now - startOfRange) / (TARGET_DATE - startOfRange)) * 100));
   const currentYear = now === null ? null : new Date(now).getFullYear();
 
   return (
-    <div className="w-full">
-      <div className="relative h-1.5 rounded-full bg-white/15 mb-8">
+    <div>
+      {/* Progress track — desktop only; on mobile the list reads top to bottom */}
+      <div
+        className="relative mb-10 hidden h-1.5 rounded-full bg-ink/10 lg:block"
+        role="progressbar"
+        aria-label="Progress toward September 2030"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(progress)}
+      >
         <div
-          className="absolute inset-y-0 left-0 rounded-full bg-red-600 transition-all duration-700"
+          className="absolute inset-y-0 left-0 rounded-full bg-race transition-[width] duration-1000"
           style={{ width: `${progress}%` }}
         />
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
-        {MILESTONES.map(({ year, bullets }) => (
-          <div
-            key={year}
-            className={`bg-white/10 backdrop-blur-md border rounded-2xl p-6 ${
-              year === currentYear
-                ? "border-red-500/60 ring-1 ring-red-500/40"
-                : "border-white/15"
-            }`}
-          >
-            <p
-              className={`${grotesk.className} text-2xl font-bold ${
-                year === currentYear ? "text-red-500" : "text-white"
+
+      <ol className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
+        {MILESTONES.map(({ year, bullets }) => {
+          const current = year === currentYear;
+          return (
+            <li
+              key={year}
+              className={`border-l-4 pl-5 lg:border-l-0 lg:border-t-4 lg:pl-0 lg:pt-5 ${
+                current ? "border-race" : "border-ink/15"
               }`}
+              aria-current={current ? "step" : undefined}
             >
-              {year}
-            </p>
-            {year === currentYear && (
-              <p className="text-xs font-medium uppercase tracking-widest text-red-500/80 mb-3">
-                You are here
+              <p className="display-sub text-3xl">
+                {year}
+                {current && (
+                  <span className="ml-3 align-middle text-xs font-bold normal-case tracking-normal text-race [font-variation-settings:'wdth'_100]">
+                    We&apos;re here
+                  </span>
+                )}
               </p>
-            )}
-            <ul
-              className={`${grotesk.className} text-white/70 text-sm space-y-2 list-disc list-inside ${
-                year === currentYear ? "" : "mt-3"
-              }`}
-            >
-              {bullets.map((bullet, i) => (
-                <li key={i}>{bullet}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
+              <ul className="mt-4 space-y-2.5 text-[15px] leading-snug text-granite">
+                {bullets.map((bullet) => (
+                  <li key={bullet}>{bullet}</li>
+                ))}
+              </ul>
+            </li>
+          );
+        })}
+      </ol>
     </div>
   );
 }
