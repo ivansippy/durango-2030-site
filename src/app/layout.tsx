@@ -1,62 +1,75 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Navbar from "./components/navbar";
 import Footer from "./components/footer";
-import { acme, inter, oswald } from "./fonts";
+import { archivo } from "./fonts";
 import { Analytics } from "@vercel/analytics/next";
+import { SITE_URL, INSTAGRAM_URL } from "./lib/site";
+import { connection } from "next/server";
+
+const DESCRIPTION =
+  "The 2030 UCI Mountain Bike World Championships are coming to Durango, Colorado and Purgatory Resort, 40 years after the very first MTB Worlds were held there in 1990.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://durangoworlds.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Durango 2030 | UCI Mountain Bike World Championships",
     template: "%s | Durango 2030",
   },
-  description:
-    "The 2030 UCI Mountain Bike World Championships are coming to Durango, Colorado at Purgatory Resort — 40 years after the very first MTB Worlds.",
-  keywords: [
-    "Durango 2030",
-    "UCI Mountain Bike World Championships",
-    "MTB Worlds 2030",
-    "Purgatory Resort",
-    "mountain biking Colorado",
-    "UCI MTB",
-  ],
+  description: DESCRIPTION,
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://durangoworlds.com",
+    url: SITE_URL,
     siteName: "Durango 2030",
     title: "Durango 2030 | UCI Mountain Bike World Championships",
-    description:
-      "The 2030 UCI Mountain Bike World Championships are coming to Durango, Colorado at Purgatory Resort.",
-    images: [
-      {
-        url: "/assets/WebsiteWorlds.png",
-        width: 1200,
-        height: 630,
-        alt: "Durango 2030 UCI Mountain Bike World Championships",
-      },
-    ],
+    description: DESCRIPTION,
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Durango 2030 | UCI Mountain Bike World Championships",
-    description:
-      "The 2030 UCI MTB World Championships are coming to Durango, Colorado.",
-    images: ["/assets/WebsiteWorlds.png"],
-  },
+  // Title/description fall back to og:*, so inner pages share correctly.
+  twitter: { card: "summary_large_image" },
 };
 
-export default function RootLayout({
+export const viewport: Viewport = {
+  themeColor: "#0f1e2e",
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Durango Cycling Championships",
+  alternateName: "Durango 2030",
+  url: SITE_URL,
+  logo: `${SITE_URL}/assets/LOGO%20-%20Recreation.png`,
+  sameAs: [INSTAGRAM_URL],
+};
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Render per request so each page gets the CSP nonce from src/proxy.ts.
+  await connection();
+
   return (
-    <html lang="en" className={`${inter.variable} ${oswald.variable} ${acme.variable}`}>
-      <body>
-        <main><Navbar />{children}<Analytics /></main>
+    <html lang="en" className={archivo.variable}>
+      <body className="flex min-h-screen flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
+        >
+          Skip to content
+        </a>
+        <Navbar />
+        <main id="main" tabIndex={-1} className="flex-1">
+          {children}
+        </main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );

@@ -49,7 +49,8 @@ export async function getNewsArticles(limit = 10): Promise<NewsArticle[]> {
     });
 
     return articles
-      .filter((a) => a.title && a.link && a.pubDate)
+      // Only https links from the feed (never javascript: or data: URLs).
+      .filter((a) => a.title && a.pubDate && /^https:\/\//i.test(a.link))
       .sort((a, b) => new Date(b.pubDate).getTime() - new Date(a.pubDate).getTime())
       .slice(0, limit);
   } catch {
