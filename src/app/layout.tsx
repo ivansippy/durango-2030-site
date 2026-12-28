@@ -5,6 +5,7 @@ import Footer from "./components/footer";
 import { archivo } from "./fonts";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE_URL, INSTAGRAM_URL } from "./lib/site";
+import { connection } from "next/server";
 
 const DESCRIPTION =
   "The 2030 UCI Mountain Bike World Championships are coming to Durango, Colorado and Purgatory Resort, 40 years after the very first MTB Worlds were held there in 1990.";
@@ -42,11 +43,14 @@ const organizationJsonLd = {
   sameAs: [INSTAGRAM_URL],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Render per request so each page gets the CSP nonce from src/proxy.ts.
+  await connection();
+
   return (
     <html lang="en" className={archivo.variable}>
       <body className="flex min-h-screen flex-col">
@@ -61,7 +65,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <Navbar />
-        <main id="main" className="flex-1">
+        <main id="main" tabIndex={-1} className="flex-1">
           {children}
         </main>
         <Footer />

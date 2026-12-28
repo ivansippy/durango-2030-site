@@ -15,8 +15,8 @@
   --color-snow: #f5f7f6;
   --color-mist: #e6ece9;
   --color-granite: #56626b;
-  --color-race: #d92d20;
-  --color-race-dark: #b42318;
+  --color-race: #c4261a; /* 5.4:1 on snow, 5.8:1 under white text */
+  --color-race-dark: #a51f15;
 
   --color-stripe-blue: #3d8fdc;
   --color-stripe-red: #e8361f;
@@ -29,6 +29,12 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keep focused and anchored content clear of the sticky header (WCAG 2.4.11). */
+  scroll-padding-top: 6rem;
+}
+
+main:focus {
+  outline: none;
 }
 
 body {
@@ -45,6 +51,8 @@ body {
   letter-spacing: -0.01em;
   line-height: 0.92;
   text-transform: uppercase;
+  /* Never push the page sideways on narrow screens (WCAG 1.4.10 reflow). */
+  overflow-wrap: anywhere;
 }
 
 .display-sub {
@@ -52,6 +60,7 @@ body {
   font-weight: 800;
   letter-spacing: -0.005em;
   line-height: 1.05;
+  overflow-wrap: anywhere;
 }
 
 /* The rainbow band — the site's one signature element */

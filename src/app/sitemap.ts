@@ -8,6 +8,8 @@ const pages: { path: string; priority: number; changeFrequency: "weekly" | "mont
   { path: "/partners", priority: 0.7, changeFrequency: "monthly" },
   { path: "/donate", priority: 0.7, changeFrequency: "monthly" },
   { path: "/subscribe", priority: 0.5, changeFrequency: "monthly" },
+  { path: "/updates/durango-to-host-2030-worlds", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/accessibility", priority: 0.3, changeFrequency: "monthly" },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

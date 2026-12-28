@@ -101,14 +101,14 @@ export default function TimelineBar() {
               }`}
               aria-current={current ? "step" : undefined}
             >
-              <p className="display-sub text-3xl">
+              <h3 className="display-sub text-3xl">
                 {year}
                 {current && (
                   <span className="ml-3 align-middle text-xs font-bold normal-case tracking-normal text-race [font-variation-settings:'wdth'_100]">
                     We&apos;re here
                   </span>
                 )}
-              </p>
+              </h3>
               <ul className="mt-4 space-y-2.5 text-[15px] leading-snug text-granite">
                 {bullets.map((bullet) => (
                   <li key={bullet}>{bullet}</li>

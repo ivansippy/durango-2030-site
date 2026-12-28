@@ -99,7 +99,7 @@ export default function Donate() {
             </article>
           </div>
 
-          <aside className="h-fit rounded-xl bg-ink p-8 text-white lg:sticky lg:top-28">
+          <div className="h-fit rounded-xl bg-ink p-8 text-white lg:sticky lg:top-28">
             <h2 className="display text-3xl">Give now</h2>
             <p className="mt-4 leading-relaxed text-white/80">
               Every gift, cash or in-kind, helps bring the UCI Mountain Bike
@@ -123,7 +123,7 @@ export default function Donate() {
                 Email the team
               </a>
             </p>
-          </aside>
+          </div>
         </div>
       </section>
     </>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import PageHeader from "../components/page-header";
 import NewsSection from "../components/news-section";
-import { CONTACTS, PRESS_RELEASE_URL, OG_IMAGES } from "../lib/site";
+import { CONTACTS, PRESS_RELEASE_PATH, PRESS_RELEASE_URL, OG_IMAGES } from "../lib/site";
 
 export const metadata = {
   title: "News & Updates",
@@ -35,24 +35,33 @@ export default function Updates() {
               Press releases
             </h2>
             <article className="mt-8 rounded-xl border border-ink/10 bg-white p-8">
-              <h3 className="text-2xl font-bold">Durango officially awarded the 2030 Worlds</h3>
+              <p className="text-sm text-granite">
+                <time dateTime="2025-09-25">September 25, 2025</time>
+              </p>
+              <h3 className="mt-1 text-2xl font-bold">Durango to host 2030 UCI Mountain Bike World Championships</h3>
               <p className="mt-3 max-w-prose leading-relaxed text-granite">
                 The UCI has named Durango, Colorado host of the 2030 Mountain
                 Bike World Championships, 40 years after the first Worlds at
                 Purgatory Resort.
               </p>
-              <a
-                href={PRESS_RELEASE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-block rounded-full bg-ink px-6 py-3 font-bold text-white transition-colors hover:bg-ink-soft"
-              >
-                Read the press release (PDF, 400 KB)
-              </a>
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <Link
+                  href={PRESS_RELEASE_PATH}
+                  className="inline-block rounded-full bg-ink px-6 py-3 font-bold text-white transition-colors hover:bg-ink-soft"
+                >
+                  Read the press release
+                </Link>
+                <a
+                  href={PRESS_RELEASE_URL}
+                  className="py-2 font-semibold text-ink underline underline-offset-4 hover:text-race"
+                >
+                  Download PDF (400 KB)
+                </a>
+              </div>
             </article>
           </div>
 
-          <aside id="contact" aria-labelledby="contact-heading" className="scroll-mt-28 rounded-xl bg-mist p-8">
+          <section id="contact" aria-labelledby="contact-heading" className="scroll-mt-28 rounded-xl bg-mist p-8">
             <h2 id="contact-heading" className="text-2xl font-bold">
               Media and sponsorship
             </h2>
@@ -69,7 +78,7 @@ export default function Updates() {
                 </li>
               ))}
             </ul>
-          </aside>
+          </section>
         </div>
       </section>
 

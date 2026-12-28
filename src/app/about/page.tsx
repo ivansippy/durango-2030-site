@@ -61,7 +61,7 @@ export default function About() {
       <section aria-labelledby="legacy-heading" className="bg-ink text-white">
         <div className="mx-auto grid max-w-7xl lg:grid-cols-2">
           <div className="px-5 py-20 sm:px-8 sm:py-24">
-            <h2 id="legacy-heading" className="display text-4xl sm:text-6xl">
+            <h2 id="legacy-heading" className="display text-[clamp(1.75rem,9.5vw,3.75rem)]">
               A town of champions
             </h2>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">

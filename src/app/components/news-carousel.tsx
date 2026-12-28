@@ -12,7 +12,8 @@ export default function NewsCarousel({ articles }: { articles: Article[] }) {
     const el = scrollRef.current;
     if (!el) return;
     const amount = el.clientWidth * 0.8;
-    el.scrollBy({ left: direction === "left" ? -amount : amount, behavior: "smooth" });
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollBy({ left: direction === "left" ? -amount : amount, behavior: reduce ? "auto" : "smooth" });
   };
 
   if (articles.length === 0) return null;
@@ -24,12 +25,12 @@ export default function NewsCarousel({ articles }: { articles: Article[] }) {
         className="-mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
       >
         {articles.map((article) => (
-          <li key={article.link} className="w-72 shrink-0 snap-start sm:w-80">
+          <li key={article.link} className="relative w-72 shrink-0 snap-start sm:w-80">
             <a
               href={article.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex h-full flex-col rounded-xl border border-ink/10 bg-white p-6 transition-colors hover:border-ink/30"
+              className="group relative flex h-full flex-col rounded-xl border border-ink/10 bg-white p-6 transition-colors hover:border-ink/30"
             >
               {article.source && (
                 <span className="text-sm font-semibold text-ink">{article.source}</span>
@@ -54,7 +55,7 @@ export default function NewsCarousel({ articles }: { articles: Article[] }) {
           type="button"
           onClick={() => scroll("left")}
           aria-label="Previous articles"
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/20 text-xl text-ink transition-colors hover:bg-ink hover:text-white"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-granite text-xl text-ink transition-colors hover:bg-ink hover:text-white"
         >
           ‹
         </button>
@@ -62,7 +63,7 @@ export default function NewsCarousel({ articles }: { articles: Article[] }) {
           type="button"
           onClick={() => scroll("right")}
           aria-label="Next articles"
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/20 text-xl text-ink transition-colors hover:bg-ink hover:text-white"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-granite text-xl text-ink transition-colors hover:bg-ink hover:text-white"
         >
           ›
         </button>

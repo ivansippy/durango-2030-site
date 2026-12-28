@@ -14,7 +14,7 @@ export default function Footer() {
             UCI Mountain Bike World Championships at Purgatory Resort, Durango,
             Colorado. The first Worlds were held here in 1990.
           </p>
-          <ul className="mt-6 space-y-2 text-white/80">
+          <ul className="mt-6 space-y-1 text-white/80 [&_a]:inline-block [&_a]:py-1.5">
             {NAV_LINKS.map(({ href, label }) => (
               <li key={href}>
                 <Link href={href} className="hover:text-white hover:underline">
@@ -31,6 +31,11 @@ export default function Footer() {
               <a href={INSTAGRAM_URL} className="hover:text-white hover:underline">
                 Instagram
               </a>
+            </li>
+            <li>
+              <Link href="/accessibility" className="hover:text-white hover:underline">
+                Accessibility
+              </Link>
             </li>
           </ul>
         </div>

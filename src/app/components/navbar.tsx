@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NAV_LINKS } from "../lib/site";
 
 export default function Navbar() {
@@ -16,13 +16,28 @@ export default function Navbar() {
     setOpen(false);
   }
 
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  // Escape closes the mobile menu and returns focus to its button.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
   const toggle = () => {
     setOpenedAt(pathname);
     setOpen((v) => !v);
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-ink/10 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+    <header className="sticky top-0 z-50 border-b border-ink/10 bg-white">
       <nav
         aria-label="Main"
         className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-3 sm:px-8"
@@ -38,7 +53,7 @@ export default function Navbar() {
           />
         </Link>
 
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-6 md:flex">
           {NAV_LINKS.map(({ href, label }) => {
             const active = pathname.startsWith(href);
             return (
@@ -46,7 +61,7 @@ export default function Navbar() {
                 key={href}
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`text-[15px] font-semibold transition-colors hover:text-race ${
+                className={`py-3 text-[15px] font-semibold transition-colors hover:text-race ${
                   active ? "text-race" : "text-ink"
                 }`}
               >
@@ -56,19 +71,20 @@ export default function Navbar() {
           })}
           <Link
             href="/subscribe"
-            className="text-[15px] font-semibold text-ink transition-colors hover:text-race"
+            className="py-3 text-[15px] font-semibold text-ink transition-colors hover:text-race"
           >
             Get updates
           </Link>
           <Link
             href="/donate"
-            className="rounded-full bg-race px-5 py-2.5 text-[15px] font-bold text-white transition-colors hover:bg-race-dark"
+            className="rounded-full bg-race px-5 py-3 text-[15px] font-bold text-white transition-colors hover:bg-race-dark"
           >
             Support the event
           </Link>
         </div>
 
         <button
+          ref={buttonRef}
           type="button"
           className="flex h-11 w-11 items-center justify-center rounded-full text-ink md:hidden"
           aria-expanded={open}

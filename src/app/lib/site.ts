@@ -11,6 +11,12 @@ export const INSTAGRAM_URL = "https://www.instagram.com/durangoworlds/";
 export const PRESS_RELEASE_URL =
   "/assets/Press Release Durango Worlds 2030_vFNL.pdf";
 
+// Accessibility help line (shown on /accessibility).
+export const ACCESSIBILITY_PHONE = { display: "(970) 799-2423", href: "tel:+19707992423" };
+export const ACCESSIBILITY_EMAIL = "manager@durangocyclingchampionship.com";
+
+export const PRESS_RELEASE_PATH = "/updates/durango-to-host-2030-worlds";
+
 export const CONTACTS = [
   { label: "General manager", email: "manager@durangocyclingchampionship.com" },
   { label: "Event coordinator", email: "coordinator@durangocyclingchampionship.com" },

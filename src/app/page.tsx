@@ -87,6 +87,11 @@ export default function Home() {
           aria-hidden="true"
           className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/45 to-transparent"
         />
+        {/* Second shade behind the text column keeps white type above 4.5:1 even over bright sky. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/75 via-ink/40 to-transparent"
+        />
         <div className="mx-auto w-full max-w-7xl px-5 pb-14 pt-40 sm:px-8 sm:pb-20">
           <p className="text-lg font-semibold text-white/90 sm:text-xl">
             UCI Mountain Bike World Championships
@@ -123,7 +128,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:items-center">
           <dl className="space-y-8">
             <div>
-              <dt className="display text-7xl text-ink/25 sm:text-8xl">1990</dt>
+              <dt className="display text-7xl text-ink/55 sm:text-8xl">1990</dt>
               <dd className="mt-2 text-granite">
                 Purgatory hosts the first UCI Mountain Bike World Championships.
               </dd>
